@@ -44,8 +44,10 @@ jobs:
             if [ "$SCHEME" = rootless ]; then WANT=iphoneos-arm64; else WANT=iphoneos-arm64e; fi
             if [ "$ARCH" != "$WANT" ]; then echo "::error::$SCHEME deb has Architecture $ARCH, expected $WANT"; exit 1; fi
             # files must live under /var/jb (rootless) or the plain layout (roothide puts them in the random jbroot)
-            dpkg-deb -c "$DEB" | awk '{print $6}' | head -20
-            if [ "$SCHEME" = rootless ] && ! dpkg-deb -c "$DEB" | grep -q '\./var/jb/'; then echo "::error::rootless deb has no /var/jb files"; exit 1; fi
+            dpkg-deb -c "$DEB" | awk '{print $6}' > "$RUNNER_TEMP/files-$SCHEME.txt"
+            cat "$RUNNER_TEMP/files-$SCHEME.txt"
+            if [ "$SCHEME" = rootless ] && ! grep -Eq '^(\./)?var/jb/' "$RUNNER_TEMP/files-$SCHEME.txt"; then echo "::error::rootless deb has no /var/jb files"; exit 1; fi
+            if [ "$SCHEME" = roothide ] && grep -Eq '^(\./)?var/jb/' "$RUNNER_TEMP/files-$SCHEME.txt"; then echo "::error::roothide deb must not use /var/jb"; exit 1; fi
             VER=$(dpkg-deb -f "$DEB" Version)
             cp "$DEB" "out/Orbit16_${VER}_${SCHEME}_${ARCH}.deb"
             echo "::endgroup::"
