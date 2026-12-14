@@ -38,3 +38,43 @@ Icon: https://stefanncm.github.io/Orbit16/icon.png
 Name: Orbit16
 Sileodepiction: https://stefanncm.github.io/Orbit16/depictions/orbit16.json
 
+Package: com.stefanncm.orbit16
+Version: 1.0.1
+Architecture: iphoneos-arm64
+Maintainer: stefanncm
+Installed-Size: 1028
+Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0), firmware (<< 17.0)
+Filename: debs/Orbit16_1.0.1_rootless_iphoneos-arm64.deb
+Size: 116280
+MD5sum: 7a3982d196573d1794e6503ecc321f50
+SHA1: df5d999113d7167378e0c6de0c86c58b754a7a33
+SHA256: 483ee68a8b6b231548836820aa0c0503b241762f5b4183cb38512154ccdd4bbb
+Section: Tweaks
+Homepage: https://github.com/stefanncm/Orbit16
+Description: All-in-one tweak for iOS 16 (Dopamine rootless and RootHide): Lock Screen, Phone, SpringBoard, App Switcher, Control Center, WhatsApp, Settings grouping and more, with backup and restore. Don't run it together with Lynx 2 (com.mtac.lynxtwo): both change the same things.
+Author: stefanncm
+Depiction: https://stefanncm.github.io/Orbit16/depictions/orbit16.html
+Icon: https://stefanncm.github.io/Orbit16/icon.png
+Name: Orbit16
+Sileodepiction: https://stefanncm.github.io/Orbit16/depictions/orbit16.json
+
+Package: com.stefanncm.orbit16
+Version: 1.0.1
+Architecture: iphoneos-arm64e
+Maintainer: stefanncm
+Installed-Size: 1028
+Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0), firmware (<< 17.0)
+Filename: debs/Orbit16_1.0.1_roothide_iphoneos-arm64e.deb
+Size: 116078
+MD5sum: 7db3a8303e7d358a2b9a7f96a317bd13
+SHA1: 6c8550fb8731efd9c5f720779e897423a2904e25
+SHA256: 5ef7d5f62e631300ca3ee52b789de96e80962cec7ae5796ea176e49d2cc1b136
+Section: Tweaks
+Homepage: https://github.com/stefanncm/Orbit16
+Description: All-in-one tweak for iOS 16 (Dopamine rootless and RootHide): Lock Screen, Phone, SpringBoard, App Switcher, Control Center, WhatsApp, Settings grouping and more, with backup and restore. Don't run it together with Lynx 2 (com.mtac.lynxtwo): both change the same things.
+Author: stefanncm
+Depiction: https://stefanncm.github.io/Orbit16/depictions/orbit16.html
+Icon: https://stefanncm.github.io/Orbit16/icon.png
+Name: Orbit16
+Sileodepiction: https://stefanncm.github.io/Orbit16/depictions/orbit16.json
+
