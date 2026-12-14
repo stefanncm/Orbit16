@@ -1613,15 +1613,36 @@ static void ApplyRadius(UIView *v, CGFloat r) {
         if ([v respondsToSelector:sel]) ((void (*)(id, SEL, CGFloat))objc_msgSend)(v, sel, r);
     }
 }
-// Round every layer that is (nearly) as big as the module, each by its own size, so expanded sliders match.
+// What a module is made of. On iOS 16 the glyph, label and CAPackage views are often as big as the tile,
+// so rounding + clipping them cut icons and text. Only the backgrounds (materials, fills, highlights) get
+// clipped; glyphs and text are never touched; plain containers only get a corner radius.
+static BOOL ClassNameHas(UIView *v, NSArray<NSString *> *parts) {
+    for (Class c = v.class; c && c != UIView.class; c = class_getSuperclass(c)) {
+        NSString *n = NSStringFromClass(c);
+        for (NSString *p in parts) if ([n rangeOfString:p options:NSCaseInsensitiveSearch].location != NSNotFound) return YES;
+    }
+    return NO;
+}
+static BOOL IsGlyphLike(UIView *v) {
+    if ([v isKindOfClass:UILabel.class] || [v isKindOfClass:UIImageView.class]) return YES;
+    return ClassNameHas(v, @[@"Glyph", @"PackageView", @"Label", @"Icon", @"Image", @"Title", @"Text"]);
+}
+static BOOL IsBackgroundLike(UIView *v) {
+    if ([v isKindOfClass:UIVisualEffectView.class]) return YES;
+    return ClassNameHas(v, @[@"Material", @"Background", @"Backdrop", @"Platter", @"Highlight", @"Fill", @"Track"]);
+}
+static void RoundLayerOfModule(UIView *sv) {
+    if (IsGlyphLike(sv)) return;
+    ApplyRadius(sv, ModuleRadius(sv.bounds.size));
+    if (IsBackgroundLike(sv) && !sv.clipsToBounds && ![sv isKindOfClass:UIVisualEffectView.class]) sv.clipsToBounds = YES;
+}
+// Round every background layer that is (nearly) as big as the module, each by its own size, so expanded sliders match.
 static void RoundInnerLayers(UIView *v, CGSize size, int depth) {
     if (depth > 5) return;
     for (UIView *sv in v.subviews) {
+        if (IsGlyphLike(sv)) continue;
         CGSize s2 = sv.bounds.size;
-        if (s2.width >= size.width - 16 && s2.height >= size.height - 16 && s2.width > 20 && s2.height > 20) {
-            ApplyRadius(sv, ModuleRadius(s2));
-            if (!sv.clipsToBounds && ![sv isKindOfClass:UIVisualEffectView.class]) sv.clipsToBounds = YES;
-        }
+        if (s2.width >= size.width - 16 && s2.height >= size.height - 16 && s2.width > 20 && s2.height > 20) RoundLayerOfModule(sv);
         RoundInnerLayers(sv, size, depth + 1);
     }
 }
@@ -1716,9 +1737,8 @@ static void RoundModuleSiblings(UIView *content) {
     for (UIView *sib in parent.subviews) {
         if (sib == content) continue;
         CGSize s2 = sib.bounds.size;
-        if (fabs(s2.width - sz.width) < 16 && fabs(s2.height - sz.height) < 16 && s2.width > 20 && s2.height > 20) {
-            ApplyRadius(sib, r);
-            if (!sib.clipsToBounds && ![sib isKindOfClass:UIVisualEffectView.class]) sib.clipsToBounds = YES;
+        if (fabs(s2.width - sz.width) < 16 && fabs(s2.height - sz.height) < 16 && s2.width > 20 && s2.height > 20 && !IsGlyphLike(sib)) {
+            RoundLayerOfModule(sib);
             RoundInnerLayers(sib, s2, 0);
         }
     }
@@ -1745,7 +1765,7 @@ static void new_ccModuleContainer_layout(UIView *self, SEL _cmd) {
     if (sz.width < 20 || sz.height < 20) return;
     for (UIView *sv in self.subviews) {
         CGSize s2 = sv.bounds.size;
-        if (fabs(s2.width - sz.width) < 16 && fabs(s2.height - sz.height) < 16) ApplyRadius(sv, ModuleRadius(s2));
+        if (fabs(s2.width - sz.width) < 16 && fabs(s2.height - sz.height) < 16 && !IsGlyphLike(sv)) ApplyRadius(sv, ModuleRadius(s2));
     }
 }
 
