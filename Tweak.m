@@ -1629,7 +1629,45 @@ static BOOL IsGlyphLike(UIView *v) {
 }
 static BOOL IsBackgroundLike(UIView *v) {
     if ([v isKindOfClass:UIVisualEffectView.class]) return YES;
-    return ClassNameHas(v, @[@"Material", @"Background", @"Backdrop", @"Platter", @"Highlight", @"Fill", @"Track"]);
+    return ClassNameHas(v, @[@"Material", @"Background", @"Backdrop", @"Platter", @"Highlight", @"Fill", @"Track", @"Slider"]);
+}
+// iOS 16 sliders hand their corner radius to the value fill too, so with a capsule radius the fill became a
+// circle / got a rounded top. The fill must be flat and only cut by the slider's own capsule:
+// flatten every layer as wide as the slider but shorter than it, and clip the slider.
+static void FlattenFillLayers(CALayer *layer, CGSize slider, int depth) {
+    if (depth > 5) return;
+    for (CALayer *l in [layer.sublayers copy]) {
+        if ([l.delegate isKindOfClass:UIView.class] && IsGlyphLike((UIView *)l.delegate)) continue;
+        CGSize s2 = l.bounds.size;
+        if (s2.width >= slider.width - 8 && s2.height < slider.height - 8 && s2.height > 0) {
+            DropCornerAnimations(l);
+            if (l.cornerRadius != 0) l.cornerRadius = 0;
+        } else if (s2.height >= slider.height - 8 && s2.width < slider.width - 8 && s2.width > 0 && slider.width > slider.height) {
+            // horizontal slider: fill grows sideways
+            DropCornerAnimations(l);
+            if (l.cornerRadius != 0) l.cornerRadius = 0;
+        }
+        FlattenFillLayers(l, slider, depth + 1);
+    }
+}
+static void FixSliderFill(UIView *slider) {
+    static BOOL busy; // ApplyRadius calls the slider's radius setters, which are hooked and come back here
+    if (busy) return;
+    CGSize sz = slider.bounds.size;
+    if (sz.width < 20 || sz.height < 20) return;
+    busy = YES;
+    ApplyRadius(slider, ModuleRadius(sz));
+    if (!slider.clipsToBounds) slider.clipsToBounds = YES;
+    FlattenFillLayers(slider.layer, sz, 0);
+    busy = NO;
+}
+static BOOL IsSliderView(UIView *v) { return ClassNameHas(v, @[@"Slider"]) && !IsGlyphLike(v); }
+static void FixSlidersIn(UIView *v, int depth) {
+    if (depth > 6) return;
+    for (UIView *sv in v.subviews) {
+        if (IsSliderView(sv)) FixSliderFill(sv);
+        else FixSlidersIn(sv, depth + 1);
+    }
 }
 static void RoundLayerOfModule(UIView *sv) {
     if (IsGlyphLike(sv)) return;
@@ -1664,11 +1702,25 @@ static void ForceRadiusSetter(const char *clsName, NSString *selName) {
         if (B(@"useRoundedCCModules") && [self isKindOfClass:UIView.class] && self.bounds.size.width > 20 && self.bounds.size.height > 20)
             r = ModuleRadius(self.bounds.size);
         ((void (*)(id, SEL, CGFloat))*slot)(self, sel, r);
+        if (B(@"useRoundedCCModules") && [self isKindOfClass:UIView.class] && IsSliderView(self)) FixSliderFill(self);
     });
     MSHookMessageEx(c, sel, imp, slot);
     Log(@"hooked -[%s %@] (forced radius)", clsName, selName);
 }
+static void HookSliderLayout(const char *clsName) {
+    Class c = objc_getClass(clsName);
+    if (!c || !class_getInstanceMethod(c, @selector(layoutSubviews))) return;
+    SEL sel = @selector(layoutSubviews);
+    IMP *slot = calloc(1, sizeof(IMP));
+    IMP imp = imp_implementationWithBlock(^(UIView *self) {
+        ((void (*)(id, SEL))*slot)(self, sel);
+        if (B(@"useRoundedCCModules")) FixSliderFill(self);
+    });
+    MSHookMessageEx(c, sel, imp, slot);
+    Log(@"hooked -[%s layoutSubviews] (slider fill)", clsName);
+}
 static void HookSliderRadiusSetters(void) {
+    for (NSString *cls in @[@"CCUIContinuousSliderView", @"CCUISteppedSliderView"]) HookSliderLayout(cls.UTF8String);
     for (NSString *cls in @[@"CCUIContinuousSliderView", @"CCUISteppedSliderView", @"_CCUIBaseSliderContentView", @"CCUIContentModuleContentContainerView", @"CCUIButtonModuleView"])
         for (NSString *sel in @[@"setContinuousSliderCornerRadius:", @"setContinuousCornerRadius:", @"_setContinuousCornerRadius:"])
             ForceRadiusSetter(cls.UTF8String, sel);
@@ -1713,8 +1765,12 @@ static void HookMediaVolumeLayout(const char *clsName) {
         CGSize sz = self.bounds.size;
         if (MIN(sz.width, sz.height) < 40) return;           // leave small inline sliders (lock screen, Now Playing) alone
         CapsuleMasks(self, 0);
+        if (IsSliderView(self)) FixSliderFill(self); else FixSlidersIn(self, 0);
         __weak UIView *weakSelf = self;
-        dispatch_async(dispatch_get_main_queue(), ^{ UIView *v = weakSelf; if (v && B(@"useRoundedCCModules")) CapsuleMasks(v, 0); });
+        dispatch_async(dispatch_get_main_queue(), ^{
+            UIView *v = weakSelf;
+            if (v && B(@"useRoundedCCModules")) { CapsuleMasks(v, 0); if (IsSliderView(v)) FixSliderFill(v); else FixSlidersIn(v, 0); }
+        });
     });
     MSHookMessageEx(c, sel, imp, slot);
     Log(@"hooked -[%s layoutSubviews] (media volume)", clsName);
@@ -1750,10 +1806,11 @@ static void new_ccContainer_layout(UIView *self, SEL _cmd) {
     if (!B(@"useRoundedCCModules")) return;
     RoundModuleView(self);
     RoundModuleSiblings(self);
+    FixSlidersIn(self, 0);
     __weak UIView *weakSelf = self;
     dispatch_async(dispatch_get_main_queue(), ^{
         UIView *v = weakSelf;
-        if (v && B(@"useRoundedCCModules")) { RoundModuleView(v); RoundModuleSiblings(v); }
+        if (v && B(@"useRoundedCCModules")) { RoundModuleView(v); RoundModuleSiblings(v); FixSlidersIn(v, 0); }
     });
 }
 static void (*orig_ccModuleContainer_layout)(UIView *, SEL);
