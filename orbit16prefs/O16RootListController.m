@@ -138,6 +138,42 @@ static NSArray *O16DropUnsupported(NSArray *specs) {
     return clean;
 }
 
+// iPhones with a Home button (SE 2/3, 8, 8 Plus) unlock with Touch ID: no Lock Screen shortcut buttons,
+// no padlock, no home bar and no widgets swipe we can control. Rows marked o16HideOnHomeButton in the
+// plists are hidden there. Face ID iPhones are never affected.
+static BOOL O16HasHomeButton(void) {
+    static int cached = -1;
+    if (cached >= 0) return cached;
+    // The screen size decides first: it is known before any window exists and never changes.
+    CGFloat h = UIScreen.mainScreen.nativeBounds.size.height;
+    if (h == 1136 || h == 1334 || h == 1920 || h == 2208) return (cached = 1);   // SE 1/2/3, 6-8, 6-8 Plus
+    if (UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPhone && h >= 1792) return (cached = 0); // Face ID iPhones
+    // Anything else: a window with no bottom inset has a Home button. Without a window, don't decide yet.
+    UIWindow *w = nil;
+    for (UIScene *sc in UIApplication.sharedApplication.connectedScenes)
+        if ([sc isKindOfClass:UIWindowScene.class]) for (UIWindow *x in ((UIWindowScene *)sc).windows) { if (x.isKeyWindow || !w) w = x; }
+    if (!w) return NO;
+    return (cached = w.safeAreaInsets.bottom == 0 ? 1 : 0);
+}
+static NSArray *O16FilterForDevice(NSArray *specs) {
+    if (!O16HasHomeButton()) return specs;
+    SEL prop = NSSelectorFromString(@"propertyForKey:");
+    NSMutableArray *out = [NSMutableArray array];
+    BOOL removed = NO;
+    for (id sp in specs) {
+        id flag = [sp respondsToSelector:prop] ? ((id (*)(id, SEL, id))objc_msgSend)(sp, prop, @"o16HideOnHomeButton") : nil;
+        if ([flag respondsToSelector:@selector(boolValue)] && [flag boolValue]) { removed = YES; continue; }
+        [out addObject:sp];
+    }
+    if (removed) {
+        id note = ((id (*)(id, SEL, id))objc_msgSend)(objc_getClass("PSSpecifier"), NSSelectorFromString(@"groupSpecifierWithName:"), nil);
+        ((void (*)(id, SEL, id, id))objc_msgSend)(note, NSSelectorFromString(@"setProperty:forKey:"),
+            @"Some options are hidden because this iPhone has a Home button.", @"footerText");
+        [out addObject:note];
+    }
+    return out;
+}
+
 static id O16_specifiers(id self, SEL _cmd) {
     id specs = [self valueForKey:@"_specifiers"];
     if (!specs) {
@@ -154,6 +190,7 @@ static id O16_specifiers(id self, SEL _cmd) {
         else
             specs = ((id (*)(id, SEL, id, id))objc_msgSend)(self, NSSelectorFromString(@"loadSpecifiersFromPlistName:target:"), plist, self);
         specs = O16DropUnsupported(specs);
+        specs = O16FilterForDevice(specs);
         [self setValue:specs forKey:@"_specifiers"];
     }
     return specs;

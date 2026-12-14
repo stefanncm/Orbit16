@@ -149,6 +149,8 @@
 			<string>hideQAFlashlight</string>
 			<key>label</key>
 			<string>Hide Flashlight</string>
+			<key>o16HideOnHomeButton</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -163,6 +165,8 @@
 			<string>hideQACamera</string>
 			<key>label</key>
 			<string>Hide Camera</string>
+			<key>o16HideOnHomeButton</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -177,6 +181,8 @@
 			<string>hideQuickActionImages</string>
 			<key>label</key>
 			<string>Hide Button Images</string>
+			<key>o16HideOnHomeButton</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -191,6 +197,8 @@
 			<string>hideQABlur</string>
 			<key>label</key>
 			<string>Hide Button Background</string>
+			<key>o16HideOnHomeButton</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -219,6 +227,8 @@
 			<string>disableTodayViewLockscreen</string>
 			<key>label</key>
 			<string>Disable Widgets Swipe</string>
+			<key>o16HideOnHomeButton</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>cell</key>
@@ -239,6 +249,8 @@
 			<string>hideLSLock</string>
 			<key>label</key>
 			<string>Hide Padlock</string>
+			<key>o16HideOnHomeButton</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
