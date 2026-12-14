@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Orbit16</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>detail</key>
+			<string>O16SubListController</string>
+			<key>label</key>
+			<string>SpringBoard</string>
+			<key>plistName</key>
+			<string>SpringBoard</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>detail</key>
+			<string>O16SubListController</string>
+			<key>label</key>
+			<string>Control Center</string>
+			<key>plistName</key>
+			<string>ControlCenter</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>detail</key>
+			<string>O16SubListController</string>
+			<key>label</key>
+			<string>App Switcher</string>
+			<key>plistName</key>
+			<string>AppSwitcher</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>detail</key>
+			<string>O16SubListController</string>
+			<key>label</key>
+			<string>Lock Screen</string>
+			<key>plistName</key>
+			<string>LockScreen</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>detail</key>
+			<string>O16SubListController</string>
+			<key>label</key>
+			<string>Phone</string>
+			<key>plistName</key>
+			<string>Phone</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>detail</key>
+			<string>O16SubListController</string>
+			<key>label</key>
+			<string>App Store</string>
+			<key>plistName</key>
+			<string>AppStore</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>detail</key>
+			<string>O16SubListController</string>
+			<key>label</key>
+			<string>Safari</string>
+			<key>plistName</key>
+			<string>Safari</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>detail</key>
+			<string>O16SubListController</string>
+			<key>label</key>
+			<string>Camera</string>
+			<key>plistName</key>
+			<string>Camera</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>detail</key>
+			<string>O16SubListController</string>
+			<key>label</key>
+			<string>WhatsApp</string>
+			<key>plistName</key>
+			<string>WhatsApp</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>detail</key>
+			<string>O16SubListController</string>
+			<key>label</key>
+			<string>Settings</string>
+			<key>plistName</key>
+			<string>Settings</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Each backup is saved with the date and time it was taken in /var/mobile/Documents/Orbit16. Restore lists your saved backups (swipe left to delete one) and can also open a backup file from any location.</string>
+			<key>label</key>
+			<string>Backup &amp; Restore</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>backupPrefs</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Backup Settings</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>restorePrefs</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Restore Settings</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>resetPrefs</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>isDestructive</key>
+			<true/>
+			<key>label</key>
+			<string>Reset All Settings</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Orbit16 @VERSION@
+For iOS 16 · Dopamine (rootless &amp; RootHide)</string>
+			<key>label</key>
+			<string></string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>respring</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>isDestructive</key>
+			<true/>
+			<key>label</key>
+			<string>Respring</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>userspaceReboot</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Userspace Reboot</string>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>Orbit16</string>
+</dict>
+</plist>

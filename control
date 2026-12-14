@@ -1,0 +1,13 @@
+Package: com.stefanncm.orbit16
+Name: Orbit16
+Version: 1.0.0
+Architecture: iphoneos-arm64e
+Description: All-in-one tweak for iOS 16 (Dopamine rootless and RootHide): Lock Screen, Phone, SpringBoard, App Switcher, Control Center, WhatsApp, Settings grouping and more, with backup and restore. Don't run it together with Lynx 2 (com.mtac.lynxtwo): both change the same things.
+Maintainer: stefanncm
+Author: stefanncm
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0), firmware (<< 17.0)
+Icon: https://stefanncm.github.io/Orbit16/icon.png
+Depiction: https://stefanncm.github.io/Orbit16/depictions/orbit16.html
+SileoDepiction: https://stefanncm.github.io/Orbit16/depictions/orbit16.json
+Homepage: https://github.com/stefanncm/Orbit16
