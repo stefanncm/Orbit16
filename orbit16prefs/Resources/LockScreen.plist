@@ -71,6 +71,8 @@
 			<string>hidePressToUnlock</string>
 			<key>label</key>
 			<string>Hide 'Swipe up to Unlock'</string>
+			<key>o16HideOnHomeButton</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -85,6 +87,8 @@
 			<string>useCustomSwipeToUnlock</string>
 			<key>label</key>
 			<string>Custom Unlock Text</string>
+			<key>o16HideOnHomeButton</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -98,6 +102,8 @@
 			<key>label</key>
 			<string>Text</string>
 			<key>noAutoCorrect</key>
+			<true/>
+			<key>o16HideOnHomeButton</key>
 			<true/>
 			<key>placeholder</key>
 			<string>Swipe up to unlock</string>
