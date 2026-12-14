@@ -1,7 +1,7 @@
 {
   "minVersion": "0.1",
   "class": "DepictionTabView",
-  "headerImage": "https://stefanncm.github.io/Orbit16/CydiaIcon.png",
+  "headerImage": "https://stefanncm.github.io/orbit16/CydiaIcon.png",
   "tintColor": "#5b3df0",
   "tabs": [
     {
@@ -42,7 +42,7 @@
         {
           "class": "DepictionTableButtonView",
           "title": "Source Code",
-          "action": "https://github.com/stefanncm/Orbit16"
+          "action": "https://github.com/stefanncm/orbit16"
         }
       ]
     }

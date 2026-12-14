@@ -7,7 +7,7 @@ Maintainer: stefanncm
 Author: stefanncm
 Section: Tweaks
 Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0), firmware (<< 17.0)
-Icon: https://stefanncm.github.io/Orbit16/icon.png
-Depiction: https://stefanncm.github.io/Orbit16/depictions/orbit16.html
-SileoDepiction: https://stefanncm.github.io/Orbit16/depictions/orbit16.json
-Homepage: https://github.com/stefanncm/Orbit16
+Icon: https://stefanncm.github.io/orbit16/icon.png
+Depiction: https://stefanncm.github.io/orbit16/depictions/orbit16.html
+SileoDepiction: https://stefanncm.github.io/orbit16/depictions/orbit16.json
+Homepage: https://github.com/stefanncm/orbit16
