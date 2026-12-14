@@ -145,6 +145,16 @@ static BOOL Hook(const char *cls, SEL sel, IMP imp, IMP *orig) {
     return YES;
 }
 
+// Class (+) method version of Hook.
+static BOOL HookClass(const char *cls, SEL sel, IMP imp, IMP *orig) {
+    Class c = objc_getClass(cls);
+    if (!c) { Log(@"MISSING class %s", cls); return NO; }
+    if (!class_getClassMethod(c, sel)) { Log(@"MISSING +[%s %s]", cls, sel_getName(sel)); return NO; }
+    MSHookMessageEx(object_getClass(c), sel, imp, orig);
+    Log(@"hooked +[%s %s]", cls, sel_getName(sel));
+    return YES;
+}
+
 // Finds the class that declares `sel` inside images whose path contains one of `imageHints`.
 static Class FindDeclaringClass(SEL sel, NSArray<NSString *> *imageHints) {
     uint32_t n = _dyld_image_count();
@@ -1067,6 +1077,25 @@ static void HookChargingChime(void) {
 
 static void (*orig_playScreenshotSound)(id, SEL);
 static void new_playScreenshotSound(id self, SEL _cmd) { if (B(@"disableSSSound")) return; orig_playScreenshotSound(self, _cmd); }
+// iOS 16: +[SSScreenCapturer playScreenshotSound] (ScreenshotServices, a class method). The framework can load
+// after the tweak, so try again when it shows up.
+static void (*orig_ssPlayScreenshotSound)(id, SEL);
+static void new_ssPlayScreenshotSound(id self, SEL _cmd) { if (B(@"disableSSSound")) return; orig_ssPlayScreenshotSound(self, _cmd); }
+static void TryHookSSCapturerSound(void) {
+    static BOOL done;
+    if (done || !objc_getClass("SSScreenCapturer")) return;
+    done = HookClass("SSScreenCapturer", @selector(playScreenshotSound), (IMP)new_ssPlayScreenshotSound, (IMP *)&orig_ssPlayScreenshotSound);
+}
+static void ScreenshotServicesAdded(const struct mach_header *mh, intptr_t slide) {
+    Dl_info info;
+    if (!dladdr(mh, &info) || !info.dli_fname || !strstr(info.dli_fname, "ScreenshotServices")) return;
+    dispatch_async(dispatch_get_main_queue(), ^{ TryHookSSCapturerSound(); if (gIsSpringBoard) WriteReport(); });
+}
+static void HookScreenshotSound(NSArray *hints) {
+    HookAnywhere(@selector(playScreenshotSound), hints, (IMP)new_playScreenshotSound, (IMP *)&orig_playScreenshotSound);
+    TryHookSSCapturerSound();
+    if (!objc_getClass("SSScreenCapturer")) _dyld_register_func_for_add_image(ScreenshotServicesAdded);
+}
 
 // Shutter sound (1108) used for screenshots on iOS 16/17. Only blocked while a screenshot is being taken
 // in SpringBoard/ScreenshotServicesService, which are the only processes this is installed in.
@@ -1310,7 +1339,7 @@ static void InitSpringBoardSection(void) {
     Hook("SBUIFlashlightController", @selector(turnFlashlightOffForReason:), (IMP)new_flashOff, (IMP *)&orig_flashOff);
     if (FlashLevelIsInteger()) Hook("SBUIFlashlightController", @selector(setLevel:), (IMP)new_flashSetLevelInt, (IMP *)&orig_flashSetLevelInt);
     else Hook("SBUIFlashlightController", @selector(setLevel:), (IMP)new_flashSetLevel, (IMP *)&orig_flashSetLevel);
-    HookAnywhere(@selector(playScreenshotSound), @[@"SpringBoard", @"Screenshot"], (IMP)new_playScreenshotSound, (IMP *)&orig_playScreenshotSound);
+    HookScreenshotSound(@[@"SpringBoard", @"Screenshot"]);
     HookShutterSound();
     HookChargingChime();
     HookCarPlayPopup();
@@ -1812,7 +1841,8 @@ static void CCImageAdded(const struct mach_header *mh, intptr_t slide) {
 
 static void InitControlCenter(void) {
     HookAnywhere(NSSelectorFromString(@"_allowsCapabilityControlCenterWithExplanation:"), kSBImages(), (IMP)new_allowsCC, (IMP *)&orig_allowsCC);
-    Hook("SBControlCenterController", NSSelectorFromString(@"presentAnimated:withCompletionHandler:"), (IMP)new_ccPresent, (IMP *)&orig_ccPresent);
+    if (!Hook("SBControlCenterController", NSSelectorFromString(@"presentAnimated:withCompletionHandler:"), (IMP)new_ccPresent, (IMP *)&orig_ccPresent))
+        Hook("SBControlCenterController", NSSelectorFromString(@"presentAnimated:completion:"), (IMP)new_ccPresent, (IMP *)&orig_ccPresent); // other iOS 16 spelling, if present
     TryHookCCModules();
     _dyld_register_func_for_add_image(CCImageAdded);
 }
@@ -2636,7 +2666,7 @@ __attribute__((constructor)) static void Orbit16Init(void) {
             else if (B(@"disableCameraShutter") && ![bid isEqualToString:@"com.apple.ScreenshotServicesService"]) InitThirdPartyShutter();
             if ([bid isEqualToString:@"com.apple.ScreenshotServicesService"]) gSoundScreenshot = YES;
             if ([bid isEqualToString:@"com.apple.ScreenshotServicesService"])
-            { HookAnywhere(@selector(playScreenshotSound), @[@"Screenshot"], (IMP)new_playScreenshotSound, (IMP *)&orig_playScreenshotSound); HookShutterSound(); }
+            { HookScreenshotSound(@[@"Screenshot"]); HookShutterSound(); }
             if (B(@"replaceDictationKey")) InitKeyboard();
             InitCallConfirm();
             if ([bid isEqualToString:@"com.apple.AppStore"]) InitAppStore();
