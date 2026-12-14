@@ -1,0 +1,33 @@
+Architectures: iphoneos-arm64 iphoneos-arm64e
+Codename: ios
+Components: main
+Date: Mon, 14 Dec 2026 14:02:34 +0000
+Description: Orbit16 - free all-in-one tweak for iOS 16 (Dopamine rootless & RootHide)
+Label: Orbit16
+Origin: Orbit16
+Suite: stable
+Version: 1.0
+MD5Sum:
+ 32ea00a83c82f0f07ee973233fc50ef2             2022 Packages
+ 268a69e99d29bd93bbc88f6f4791c2f3              903 Packages.bz2
+ 3203b97f963d1ab9d1a6ad9ea138014c              752 Packages.gz
+ c6cb12f81375fab24c0e2e5e2b9af555              824 Packages.xz
+ 2c0121598b292c1b97f5909a138ca7fb              741 Packages.zst
+SHA1:
+ 9cdf9033281a63b6d54effbc19b3c4f00c0e5024             2022 Packages
+ b039b684c758a5d3a8dc1b72dc1ff19dac2e0d69              903 Packages.bz2
+ 3d8bb089fe6a909092f1ec9fb4f53b54ae7f4751              752 Packages.gz
+ d48ee20d5a84aabe9ad2b71a861bbb871351a8fd              824 Packages.xz
+ d1c8109794a9580c2e4a94298fb7a10afcf1ac9e              741 Packages.zst
+SHA256:
+ c7bb50cd6e2f5816b5d19dd041b7b76253d965a85ac3e2f45e6bad99cb447a46             2022 Packages
+ c022b576c299e1c82a082581d60ad65fa12c450bae0cf5959d038695ff20d81e              903 Packages.bz2
+ 472023dc10bfcaf553a4d05586208c53c7755baf0d9ebb0fbcacecfef8b644f2              752 Packages.gz
+ 69d3e4559883af6ffd5ce9132657c074093eaecb771311d3be3ae666331c58fb              824 Packages.xz
+ 7e48494d58aa8b8353876f81125659a6766ceeb2fab44c5647870e193084b8a4              741 Packages.zst
+SHA512:
+ 31b3db412b2dd5fe12ebfac7dcb5e22d5fa7eeb1799740325eb2677f56dfe0acc01d7953cd8baa85e46f558631e403434190d83bc53c804a685e9b8bd44f50ef             2022 Packages
+ 92224e60f60d90b1119ff2f9e822b041f02f5da6a4868421c027b443a24ca3b43a5d9bdcedbcf534f4431c812acb10fda0ac87d95e17ff4ed25101c1a2b14785              903 Packages.bz2
+ 14eed460c422f610c7bc0f5485988d631efb6af5e5c22c1813a4ce0efd668ba82cb4429d7c7c71bd15fb20d0d0061e8694c41d6ee2cd5b8dcae63eeb58952631              752 Packages.gz
+ ed503199181d3d7054ec94f64b0a5acf2dbad154c5de51d0d98dda7d98b1bb55cf889f2bbc08a0977ca6ca90e0d161468a809c27c161fa84dcaf91a22edad8ce              824 Packages.xz
+ ddd6c35eaff64bf0b451a840d701dc0f6f4d1a80d242a56c70b6c7c5e841eef7dcc4e3d761548490983f9ca109fd3d70201117a7948e0f4e16a98bcbbde7ada4              741 Packages.zst

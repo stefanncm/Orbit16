@@ -1,0 +1,40 @@
+Package: com.stefanncm.orbit16
+Version: 1.0.0
+Architecture: iphoneos-arm64e
+Maintainer: stefanncm
+Installed-Size: 1028
+Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0), firmware (<< 17.0)
+Filename: debs/Orbit16_1.0.0_roothide_iphoneos-arm64e.deb
+Size: 115486
+MD5sum: 773b71b2d88b817fd3264c0331331631
+SHA1: 280bdbc3173a164e068bbf08028390a3d1f304de
+SHA256: d9ea954b2577a5cbacbaeaebdb58186bbe8c9f977c3280759d159881b665ade7
+Section: Tweaks
+Homepage: https://github.com/stefanncm/Orbit16
+Description: All-in-one tweak for iOS 16 (Dopamine rootless and RootHide): Lock Screen, Phone, SpringBoard, App Switcher, Control Center, WhatsApp, Settings grouping and more, with backup and restore. Don't run it together with Lynx 2 (com.mtac.lynxtwo): both change the same things.
+Author: stefanncm
+Depiction: https://stefanncm.github.io/Orbit16/depictions/orbit16.html
+Icon: https://stefanncm.github.io/Orbit16/icon.png
+Name: Orbit16
+Sileodepiction: https://stefanncm.github.io/Orbit16/depictions/orbit16.json
+
+Package: com.stefanncm.orbit16
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: stefanncm
+Installed-Size: 1028
+Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0), firmware (<< 17.0)
+Filename: debs/Orbit16_1.0.0_rootless_iphoneos-arm64.deb
+Size: 115804
+MD5sum: 6b755ab74f8e1191eaa50f318d7c7c79
+SHA1: 46a818f6e7992b6a6c8fd674da85d033d88adcc9
+SHA256: 78360c3b8564012f3113b5a2501ff81b801e61f9fd672b0ddce1700a10c79810
+Section: Tweaks
+Homepage: https://github.com/stefanncm/Orbit16
+Description: All-in-one tweak for iOS 16 (Dopamine rootless and RootHide): Lock Screen, Phone, SpringBoard, App Switcher, Control Center, WhatsApp, Settings grouping and more, with backup and restore. Don't run it together with Lynx 2 (com.mtac.lynxtwo): both change the same things.
+Author: stefanncm
+Depiction: https://stefanncm.github.io/Orbit16/depictions/orbit16.html
+Icon: https://stefanncm.github.io/Orbit16/icon.png
+Name: Orbit16
+Sileodepiction: https://stefanncm.github.io/Orbit16/depictions/orbit16.json
+
