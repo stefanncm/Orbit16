@@ -57,6 +57,8 @@
 			<string>hideCCGrabber</string>
 			<key>label</key>
 			<string>Hide Control Center Grabber</string>
+			<key>o16HideOnHomeButton</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
