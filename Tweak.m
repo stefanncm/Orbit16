@@ -2520,13 +2520,54 @@ static NSArray *WAFilterTabs(NSArray *vcs) {
     }
     return keep.count ? keep : vcs;   // never leave WhatsApp without tabs
 }
+// Tab order chosen in Orbit16 -> WhatsApp -> Tab Order (waTabOrder: chats, updates, communities, calls, you)
+static NSString *WATabKeyFor(NSString *title, NSString *ident, NSString *label, NSString *cls) {
+    NSString *all = [NSString stringWithFormat:@"%@ %@ %@ %@", WAClean(title), WAClean(ident), WAClean(label), cls ?: @""];
+    if ([all rangeOfString:@"Communit" options:NSCaseInsensitiveSearch].location != NSNotFound) return @"communities";
+    if ([all rangeOfString:@"Updates" options:NSCaseInsensitiveSearch].location != NSNotFound
+     || [all rangeOfString:@"Status" options:NSCaseInsensitiveSearch].location != NSNotFound) return @"updates";
+    if ([all rangeOfString:@"Calls" options:NSCaseInsensitiveSearch].location != NSNotFound) return @"calls";
+    if ([all rangeOfString:@"Chats" options:NSCaseInsensitiveSearch].location != NSNotFound) return @"chats";
+    if ([all rangeOfString:@"Settings" options:NSCaseInsensitiveSearch].location != NSNotFound
+     || [WAClean(title) caseInsensitiveCompare:@"You"] == NSOrderedSame) return @"you";
+    return nil;
+}
+static NSArray *WAOrdered(NSArray *objs, NSString *(^keyOf)(id)) {
+    NSArray *order = gPrefs[@"waTabOrder"];
+    if (![order isKindOfClass:NSArray.class] || !order.count || objs.count < 2) return objs;
+    NSMutableArray *withIdx = [NSMutableArray array];
+    [objs enumerateObjectsUsingBlock:^(id o, NSUInteger i, BOOL *stop) {
+        NSString *k = keyOf(o);
+        NSUInteger pos = k ? [order indexOfObject:k] : NSNotFound;
+        [withIdx addObject:@[@(pos == NSNotFound ? 1000 + i : pos), @(i), o]];
+    }];
+    [withIdx sortUsingComparator:^NSComparisonResult(NSArray *a, NSArray *b) {
+        NSComparisonResult r = [a[0] compare:b[0]];
+        return r != NSOrderedSame ? r : [a[1] compare:b[1]];
+    }];
+    NSMutableArray *out = [NSMutableArray array];
+    for (NSArray *e in withIdx) [out addObject:e[2]];
+    return out;
+}
+static NSArray *WAOrderVCs(NSArray *vcs) {
+    return WAOrdered(vcs, ^NSString *(UIViewController *vc) {
+        UIViewController *top = [vc isKindOfClass:UINavigationController.class] ? ((UINavigationController *)vc).viewControllers.firstObject : nil;
+        NSString *cls = [NSString stringWithFormat:@"%@ %@", NSStringFromClass(vc.class), top ? NSStringFromClass(top.class) : @""];
+        return WATabKeyFor(vc.tabBarItem.title ?: vc.title, vc.tabBarItem.accessibilityIdentifier, vc.tabBarItem.accessibilityLabel, cls);
+    });
+}
+static NSArray *WAOrderItems(NSArray *items) {
+    return WAOrdered(items, ^NSString *(UITabBarItem *it) {
+        return WATabKeyFor(it.title, it.accessibilityIdentifier, it.accessibilityLabel, nil);
+    });
+}
 static void (*orig_waSetVCs)(UITabBarController *, SEL, NSArray *, BOOL);
 static void new_waSetVCs(UITabBarController *self, SEL _cmd, NSArray *vcs, BOOL animated) {
-    orig_waSetVCs(self, _cmd, WAFilterTabs(vcs), animated);
+    orig_waSetVCs(self, _cmd, WAOrderVCs(WAFilterTabs(vcs)), animated);
 }
 static void (*orig_waSetVCs1)(UITabBarController *, SEL, NSArray *);
 static void new_waSetVCs1(UITabBarController *self, SEL _cmd, NSArray *vcs) {
-    orig_waSetVCs1(self, _cmd, WAFilterTabs(vcs));
+    orig_waSetVCs1(self, _cmd, WAOrderVCs(WAFilterTabs(vcs)));
 }
 
 // Floating AI buttons: WAAIFloatingActionButton.FloatingActionButtonView (both buttons use this class).
@@ -2607,7 +2648,7 @@ static NSArray *WAFilterTabItems(NSArray *items) {
 }
 static void (*orig_waTabBarSetItems)(UITabBar *, SEL, NSArray *, BOOL);
 static void new_waTabBarSetItems(UITabBar *self, SEL _cmd, NSArray *items, BOOL animated) {
-    orig_waTabBarSetItems(self, _cmd, WAFilterTabItems(items), animated);
+    orig_waTabBarSetItems(self, _cmd, WAOrderItems(WAFilterTabItems(items)), animated);
 }
 
 // "Find WhatsApp Buttons": list button-sized views on the right side of the screen
