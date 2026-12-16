@@ -1301,19 +1301,23 @@ static NSString *SafeInfo(id obj, NSArray<NSString *> *keys) {
 
 // SpringBoard is asked to present a remote overlay (remote alert). The CarPlay splash comes this way:
 // skip the request for the CarPlay service, so the overlay is never put on screen.
-static void (*orig_presentOverlayRequest)(id, SEL, id, id, id);
-static void new_presentOverlayRequest(id self, SEL _cmd, id manager, id request, id session) {
-    if (!B(@"disableCarPlayPopup")) { orig_presentOverlayRequest(self, _cmd, manager, request, session); return; }
+// The original returns a value that callers use (the screenshot editor and other remote overlays):
+// always pass it through, or SpringBoard crashes in -[SBRemoteTransientOverlayHostContentAdapter _performButtonEvents:].
+static uint64_t (*orig_presentOverlayRequest)(id, SEL, id, id, id);
+static uint64_t new_presentOverlayRequest(id self, SEL _cmd, id manager, id request, id session) {
+    if (!B(@"disableCarPlayPopup")) return orig_presentOverlayRequest(self, _cmd, manager, request, session);
     NSArray *keys = @[@"serviceName", @"serviceBundleIdentifier", @"bundleIdentifier", @"definition", @"remoteAlertDefinition",
                       @"viewControllerClassName", @"configurationIdentifier", @"identifier"];
     NSString *info = [NSString stringWithFormat:@"session{%@} request{%@}", SafeInfo(session, keys), SafeInfo(request, keys)];
     BOOL carplay = [info rangeOfString:@"carplay" options:NSCaseInsensitiveSearch].location != NSNotFound
                 || [info rangeOfString:@"carkit" options:NSCaseInsensitiveSearch].location != NSNotFound;
-    if (carplay) { Log(@"CarPlay popup blocked"); return; }
-    orig_presentOverlayRequest(self, _cmd, manager, request, session);
+    if (carplay) { Log(@"CarPlay popup blocked"); return 0; }
+    return orig_presentOverlayRequest(self, _cmd, manager, request, session);
 }
 
 static void HookCarPlayPopup(void) {
+    // Not hooked at all while the switch is off (respring after turning it on).
+    if (!B(@"disableCarPlayPopup")) { Log(@"skipped -[SpringBoard remoteTransientOverlaySessionManager:performPresentationRequest:forSession:] (Disable CarPlay Popup is off)"); return; }
     Hook("SpringBoard", @selector(remoteTransientOverlaySessionManager:performPresentationRequest:forSession:),
          (IMP)new_presentOverlayRequest, (IMP *)&orig_presentOverlayRequest);
 }

@@ -108,7 +108,7 @@
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>Stops the full-screen CarPlay splash on the iPhone when CarPlay connects. The car screen is not affected.</string>
+			<string>Stops the full-screen CarPlay splash on the iPhone when CarPlay connects. The car screen is not affected. Respring after turning it on.</string>
 			<key>label</key>
 			<string>CarPlay</string>
 		</dict>
