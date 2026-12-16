@@ -334,13 +334,53 @@ static BOOL TabShouldHide(UIViewController *vc) {
     return NO;
 }
 
+// Tab order chosen in Orbit16 -> Phone -> Tab Order (phoneTabOrder: favorites, recents, contacts, keypad, voicemail)
+static NSString *PhoneTabKey(UIViewController *vc) {
+    UIViewController *top = [vc isKindOfClass:UINavigationController.class] ? ((UINavigationController *)vc).viewControllers.firstObject : nil;
+    NSString *n = [NSString stringWithFormat:@"%@ %@", NSStringFromClass(vc.class), top ? NSStringFromClass(top.class) : @""].lowercaseString;
+    if ([n containsString:@"voicemail"]) return @"voicemail";
+    if ([n containsString:@"favorite"]) return @"favorites";
+    if ([n containsString:@"recent"]) return @"recents";
+    if ([n containsString:@"contact"]) return @"contacts";
+    if ([n containsString:@"dialer"] || [n containsString:@"keypad"]) return @"keypad";
+    return nil;
+}
+static NSArray *PhoneOrderTabs(NSArray *vcs) {
+    NSArray *order = gPrefs[@"phoneTabOrder"];
+    if (![order isKindOfClass:NSArray.class] || !order.count || vcs.count < 2) return vcs;
+    NSMutableArray *withIdx = [NSMutableArray array];
+    [vcs enumerateObjectsUsingBlock:^(UIViewController *vc, NSUInteger i, BOOL *stop) {
+        NSString *k = PhoneTabKey(vc);
+        NSUInteger pos = k ? [order indexOfObject:k] : NSNotFound;
+        [withIdx addObject:@[@(pos == NSNotFound ? 1000 + i : pos), @(i), vc]];
+    }];
+    [withIdx sortUsingComparator:^NSComparisonResult(NSArray *a, NSArray *b) {
+        NSComparisonResult r = [a[0] compare:b[0]];
+        return r != NSOrderedSame ? r : [a[1] compare:b[1]];
+    }];
+    NSMutableArray *out = [NSMutableArray array];
+    for (NSArray *e in withIdx) [out addObject:e[2]];
+    return out;
+}
+
 static void (*orig_setVCs)(UITabBarController *, SEL, NSArray *, BOOL);
 static void new_setVCs(UITabBarController *self, SEL _cmd, NSArray *vcs, BOOL animated) {
     NSMutableArray *keep = [NSMutableArray array];
     for (UIViewController *vc in vcs)
         if (!TabShouldHide(vc)) [keep addObject:vc];
     if (keep.count == 0) keep = [vcs mutableCopy]; // never leave the app with no tabs
-    orig_setVCs(self, _cmd, keep, animated);
+    static BOOL logged;
+    if (!logged && vcs.count > 1) {
+        // Phone report: the tab classes this iOS uses and the key each one got (checks the iOS 16 names)
+        logged = YES;
+        NSMutableArray *parts = [NSMutableArray array];
+        for (UIViewController *vc in vcs) {
+            UIViewController *top = [vc isKindOfClass:UINavigationController.class] ? ((UINavigationController *)vc).viewControllers.firstObject : nil;
+            [parts addObject:[NSString stringWithFormat:@"%@%@%@=%@", NSStringFromClass(vc.class), top ? @"/" : @"", top ? NSStringFromClass(top.class) : @"", PhoneTabKey(vc) ?: @"?"]];
+        }
+        Log(@"Phone tabs: %@", [parts componentsJoinedByString:@", "]);
+    }
+    orig_setVCs(self, _cmd, PhoneOrderTabs(keep), animated);
 }
 
 // Third-party call filtering at the CallHistory level

@@ -531,49 +531,46 @@ static UITableViewCell *O16_cellForRow(id self, SEL _cmd, UITableView *tv, NSInd
     return c;
 }
 
-// --- WhatsApp tab order ---
-// Drag-to-reorder list; saved as waTabOrder (array of tab keys) and picked up by WhatsApp on its next launch.
-static NSArray<NSString *> *O16WATabKeys(void) { return @[@"chats", @"updates", @"communities", @"calls", @"you"]; }
-static NSString *O16WATabName(NSString *k) {
-    NSDictionary *n = @{@"chats": @"Chats", @"updates": @"Updates", @"communities": @"Communities", @"calls": @"Calls", @"you": @"You"};
-    return n[k] ?: k;
-}
-@interface O16WATabOrderController : UITableViewController
+// --- Tab order (WhatsApp and Phone) ---
+// Drag-to-reorder list; saved as an array of tab keys under prefKey, picked up by the app on its next launch.
+@interface O16TabOrderController : UITableViewController
+@property (nonatomic, copy) NSString *prefKey, *appName;
+@property (nonatomic, copy) NSArray<NSString *> *keys;
+@property (nonatomic, copy) NSDictionary<NSString *, NSString *> *names;
 @property (nonatomic, strong) NSMutableArray<NSString *> *order;
 @end
-@implementation O16WATabOrderController
+@implementation O16TabOrderController
 - (instancetype)init { return [super initWithStyle:UITableViewStyleInsetGrouped]; }
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.title = @"Tab Order";
     CFPreferencesAppSynchronize(O16_DOMAIN);
-    NSArray *saved = (__bridge_transfer NSArray *)CFPreferencesCopyAppValue(CFSTR("waTabOrder"), O16_DOMAIN);
+    NSArray *saved = (__bridge_transfer NSArray *)CFPreferencesCopyAppValue((__bridge CFStringRef)self.prefKey, O16_DOMAIN);
     NSMutableArray *o = [NSMutableArray array];
-    if ([saved isKindOfClass:NSArray.class]) for (id k in saved) if ([O16WATabKeys() containsObject:k] && ![o containsObject:k]) [o addObject:k];
-    for (NSString *k in O16WATabKeys()) if (![o containsObject:k]) [o addObject:k];
+    if ([saved isKindOfClass:NSArray.class]) for (id k in saved) if ([self.keys containsObject:k] && ![o containsObject:k]) [o addObject:k];
+    for (NSString *k in self.keys) if (![o containsObject:k]) [o addObject:k];
     self.order = o;
     self.tableView.editing = YES;
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"Reset" style:UIBarButtonItemStylePlain target:self action:@selector(resetOrder)];
 }
-- (void)save {
-    CFPreferencesSetAppValue(CFSTR("waTabOrder"), (__bridge CFArrayRef)self.order, O16_DOMAIN);
+- (void)notify {
     CFPreferencesAppSynchronize(O16_DOMAIN);
     CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(), CFSTR("com.stefanncm.orbit16/prefs.changed"), NULL, NULL, true);
 }
+- (void)save { CFPreferencesSetAppValue((__bridge CFStringRef)self.prefKey, (__bridge CFArrayRef)self.order, O16_DOMAIN); [self notify]; }
 - (void)resetOrder {
-    self.order = [O16WATabKeys() mutableCopy];
-    CFPreferencesSetAppValue(CFSTR("waTabOrder"), NULL, O16_DOMAIN);
-    CFPreferencesAppSynchronize(O16_DOMAIN);
-    CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(), CFSTR("com.stefanncm.orbit16/prefs.changed"), NULL, NULL, true);
+    self.order = [self.keys mutableCopy];
+    CFPreferencesSetAppValue((__bridge CFStringRef)self.prefKey, NULL, O16_DOMAIN);
+    [self notify];
     [self.tableView reloadData];
 }
 - (NSInteger)tableView:(UITableView *)t numberOfRowsInSection:(NSInteger)s { return (NSInteger)self.order.count; }
 - (NSString *)tableView:(UITableView *)t titleForFooterInSection:(NSInteger)s {
-    return @"Drag the tabs into the order you want, left to right. Hidden tabs keep their place for when you show them again. Close WhatsApp from the App Switcher and reopen it to apply.";
+    return [NSString stringWithFormat:@"Drag the tabs into the order you want, left to right. Hidden tabs keep their place for when you show them again. Close %@ from the App Switcher and reopen it to apply.", self.appName];
 }
 - (UITableViewCell *)tableView:(UITableView *)t cellForRowAtIndexPath:(NSIndexPath *)ip {
     UITableViewCell *c = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];
-    c.textLabel.text = O16WATabName(self.order[ip.row]);
+    c.textLabel.text = self.names[self.order[ip.row]] ?: self.order[ip.row];
     c.showsReorderControl = YES;
     return c;
 }
@@ -588,7 +585,18 @@ static NSString *O16WATabName(NSString *k) {
 }
 @end
 static void O16_showWATabOrder(UIViewController *self, SEL _cmd) {
-    [self.navigationController pushViewController:[O16WATabOrderController new] animated:YES];
+    O16TabOrderController *c = [O16TabOrderController new];
+    c.prefKey = @"waTabOrder"; c.appName = @"WhatsApp";
+    c.keys = @[@"chats", @"updates", @"communities", @"calls", @"you"];
+    c.names = @{@"chats": @"Chats", @"updates": @"Updates", @"communities": @"Communities", @"calls": @"Calls", @"you": @"You"};
+    [self.navigationController pushViewController:c animated:YES];
+}
+static void O16_showPhoneTabOrder(UIViewController *self, SEL _cmd) {
+    O16TabOrderController *c = [O16TabOrderController new];
+    c.prefKey = @"phoneTabOrder"; c.appName = @"the Phone app";
+    c.keys = @[@"favorites", @"recents", @"contacts", @"keypad", @"voicemail"];
+    c.names = @{@"favorites": @"Favorites", @"recents": @"Recents", @"contacts": @"Contacts", @"keypad": @"Keypad", @"voicemail": @"Voicemail"};
+    [self.navigationController pushViewController:c animated:YES];
 }
 
 static void O16MakeClass(const char *name, Class base) {
@@ -603,6 +611,7 @@ static void O16MakeClass(const char *name, Class base) {
     class_addMethod(c, NSSelectorFromString(@"resetPrefs"), (IMP)O16_resetPrefs, "v@:");
     class_addMethod(c, NSSelectorFromString(@"userspaceReboot"), (IMP)O16_userspaceReboot, "v@:");
     class_addMethod(c, NSSelectorFromString(@"showWATabOrder"), (IMP)O16_showWATabOrder, "v@:");
+    class_addMethod(c, NSSelectorFromString(@"showPhoneTabOrder"), (IMP)O16_showPhoneTabOrder, "v@:");
     if (sSuperCellForRow) class_addMethod(c, @selector(tableView:cellForRowAtIndexPath:), (IMP)O16_cellForRow, "@@:@@");
     objc_registerClassPair(c);
 }

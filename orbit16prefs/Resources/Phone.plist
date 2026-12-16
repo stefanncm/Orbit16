@@ -131,6 +131,14 @@
 			<string>Hide Voicemail</string>
 		</dict>
 		<dict>
+			<key>action</key>
+			<string>showPhoneTabOrder</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Tab Order</string>
+		</dict>
+		<dict>
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
