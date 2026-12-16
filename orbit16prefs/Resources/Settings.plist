@@ -14,13 +14,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>groupSettingsApps</string>
 			<key>label</key>
@@ -36,11 +36,11 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSEditTextCell</string>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>catNameTweaks</string>
 			<key>label</key>
@@ -52,11 +52,11 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSEditTextCell</string>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>catNameApps</string>
 			<key>label</key>
@@ -68,11 +68,11 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSEditTextCell</string>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>catNameSystem</string>
 			<key>label</key>
@@ -92,13 +92,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>disableChargingSound</string>
 			<key>label</key>
@@ -114,13 +114,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>disableCarPlayPopup</string>
 			<key>label</key>

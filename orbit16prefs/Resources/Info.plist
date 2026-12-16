@@ -7,7 +7,7 @@
 	<key>CFBundleExecutable</key>
 	<string>Orbit16Prefs</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.local.orbit16.prefs</string>
+	<string>com.stefanncm.orbit16.prefs</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundlePackageType</key>

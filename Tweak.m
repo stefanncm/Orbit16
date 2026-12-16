@@ -2,7 +2,7 @@
 // Licensed under the GNU General Public License v3.0 or later. See LICENSE.
 
 // Orbit16 - the iOS 16 version of Orbit17 (Dopamine rootless and RootHide).
-// Has its own settings page (Settings > Orbit16, domain com.local.orbit16).
+// Has its own settings page (Settings > Orbit16, domain com.stefanncm.orbit16).
 // Every hook checks that the class/method exists first, so a missing class on
 // iOS 16 is skipped and logged instead of crashing SpringBoard.
 // A report of what was hooked/missing is written for debugging:
@@ -29,7 +29,7 @@ static NSString *DeviceModel(void) {
 
 #pragma mark - Prefs
 
-#define LYNX_DOMAIN CFSTR("com.local.orbit16")
+#define LYNX_DOMAIN CFSTR("com.stefanncm.orbit16")
 static NSDictionary *gPrefs;
 static BOOL gIsSpringBoard;
 
@@ -63,9 +63,11 @@ static NSString *JBRoot(void) {
 }
 static NSString *MirrorPath(void) {
     NSString *root = JBRoot();
-    return root ? [root stringByAppendingPathComponent:@"var/mobile/Library/Orbit16/prefs.plist"] : nil;
+    // never without a jbroot: that path would be the real settings file itself
+    return root.length ? [root stringByAppendingPathComponent:@"var/mobile/Library/Preferences/com.stefanncm.orbit16.plist"] : nil;
 }
 
+static void Log(NSString *fmt, ...); // defined below
 static void LoadPrefs(void) {
     CFPreferencesAppSynchronize(LYNX_DOMAIN);
     NSMutableDictionary *d = [NSMutableDictionary dictionary];
@@ -76,8 +78,27 @@ static void LoadPrefs(void) {
         CFRelease(keys);
     }
     if (d.count == 0) {
-        NSDictionary *f = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/com.local.orbit16.plist"];
+        NSDictionary *f = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/com.stefanncm.orbit16.plist"];
         if (f) [d addEntriesFromDictionary:f];
+    }
+    if (d.count == 0 && gIsSpringBoard) {
+        // first run after the rename: carry the settings over from the old domain com.local.orbit16
+        CFStringRef old = CFSTR("com.local.orbit16");
+        CFPreferencesAppSynchronize(old);
+        CFArrayRef ok = CFPreferencesCopyKeyList(old, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+        if (ok) {
+            CFDictionaryRef ov = CFPreferencesCopyMultiple(ok, old, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+            CFRelease(ok);
+            if (ov) {
+                NSDictionary *od = (__bridge NSDictionary *)ov;
+                for (NSString *k in od)
+                    CFPreferencesSetValue((__bridge CFStringRef)k, (__bridge CFPropertyListRef)od[k], LYNX_DOMAIN, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+                CFPreferencesSynchronize(LYNX_DOMAIN, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+                [d addEntriesFromDictionary:od];
+                Log(@"moved %lu settings from com.local.orbit16", (unsigned long)od.count);
+                CFRelease(ov);
+            }
+        }
     }
     NSString *mirror = MirrorPath();
     if (gIsSpringBoard) {
@@ -86,7 +107,15 @@ static void LoadPrefs(void) {
             [[NSFileManager defaultManager] createDirectoryAtPath:mirror.stringByDeletingLastPathComponent withIntermediateDirectories:YES attributes:nil error:nil];
             NSMutableDictionary *copy = [d mutableCopy];
             [copy removeObjectForKey:@"phoneReport"];
-            [copy writeToFile:mirror atomically:YES];
+            if ([copy writeToFile:mirror atomically:YES]) {
+                // the copy used to live in <jbroot>/var/mobile/Library/Orbit16/prefs.plist: remove that old folder
+                static dispatch_once_t cleanOnce;
+                dispatch_once(&cleanOnce, ^{
+                    NSString *oldDir = [[mirror stringByDeletingLastPathComponent].stringByDeletingLastPathComponent stringByAppendingPathComponent:@"Orbit16"];
+                    if ([[NSFileManager defaultManager] fileExistsAtPath:[oldDir stringByAppendingPathComponent:@"prefs.plist"]])
+                        [[NSFileManager defaultManager] removeItemAtPath:oldDir error:nil];
+                });
+            }
         }
     } else if (mirror) {
         // Sandboxed apps (Phone): prefer the mirror written by SpringBoard.
@@ -854,7 +883,7 @@ static void new_HomeScreen_didMove(UIView *self, SEL _cmd) {
 }
 
 // --- Folder apps menu ---
-#define O16_FOLDER_SHORTCUT @"com.local.orbit16.folder-app"
+#define O16_FOLDER_SHORTCUT @"com.stefanncm.orbit16.folder-app"
 static NSArray *FolderShortcutItems(id icon) {
     Class itemCls = objc_getClass("SBSApplicationShortcutItem");
     Class iconCls = objc_getClass("SBSApplicationShortcutCustomImageIcon");
@@ -2714,7 +2743,7 @@ static void InitWhatsApp(void) {
 
 #pragma mark - Init
 
-#define CRASH_FILE @"/var/mobile/Library/Preferences/com.local.orbit16.crashcount.txt"
+#define CRASH_FILE @"/var/mobile/Library/Preferences/com.stefanncm.orbit16.crashcount.txt"
 static int ReadCrashCount(void) { return [[NSString stringWithContentsOfFile:CRASH_FILE encoding:NSUTF8StringEncoding error:nil] intValue]; }
 static void WriteCrashCount(int n) { [[NSString stringWithFormat:@"%d", n] writeToFile:CRASH_FILE atomically:YES encoding:NSUTF8StringEncoding error:nil]; }
 
@@ -2760,7 +2789,7 @@ __attribute__((constructor)) static void Orbit16Init(void) {
         Log(@"%lu prefs loaded, mirror %@, dylib %@", (unsigned long)gPrefs.count, MirrorPath(), gDylibPath);
         Log(@"hideVoicemailTab=%d hideThirdPartyCalls=%d", B(@"hideVoicemailTab"), B(@"hideThirdPartyCalls"));
         CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), NULL, PrefsChanged,
-                                        CFSTR("com.local.orbit16/prefs.changed"), NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
+                                        CFSTR("com.stefanncm.orbit16/prefs.changed"), NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
 
         if (gIsSpringBoard) gSoundScreenshot = YES;
         if (gIsSpringBoard) {
@@ -2773,7 +2802,7 @@ __attribute__((constructor)) static void Orbit16Init(void) {
             }
             WriteCrashCount(crashes + 1);
             CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), NULL, RespringRequested,
-                                            CFSTR("com.local.orbit16/respring"), NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
+                                            CFSTR("com.stefanncm.orbit16/respring"), NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
             dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(40 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{ WriteCrashCount(0); });
             InitSpringBoard();
             InitSpringBoardSection();

@@ -14,13 +14,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>disableCCGB</string>
 			<key>label</key>
@@ -36,13 +36,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>useRoundedCCModules</string>
 			<key>label</key>
@@ -58,13 +58,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>hideCCHints</string>
 			<key>label</key>
@@ -80,13 +80,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>disableRadiosOnTap</string>
 			<key>label</key>

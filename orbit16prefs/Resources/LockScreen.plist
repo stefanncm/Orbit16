@@ -12,13 +12,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>hideLockscreenClock</string>
 			<key>label</key>
@@ -26,13 +26,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>hideLockscreenDateLabel</string>
 			<key>label</key>
@@ -46,13 +46,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>hideCCGrabber</string>
 			<key>label</key>
@@ -62,13 +62,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>hidePressToUnlock</string>
 			<key>label</key>
@@ -78,13 +78,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>useCustomSwipeToUnlock</string>
 			<key>label</key>
@@ -94,11 +94,11 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSEditTextCell</string>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>swipeuptext</string>
 			<key>label</key>
@@ -112,13 +112,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>hideLSPageDots</string>
 			<key>label</key>
@@ -126,13 +126,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>hideLegalText</string>
 			<key>label</key>
@@ -146,13 +146,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>hideQAFlashlight</string>
 			<key>label</key>
@@ -162,13 +162,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>hideQACamera</string>
 			<key>label</key>
@@ -178,13 +178,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>hideQuickActionImages</string>
 			<key>label</key>
@@ -194,13 +194,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>hideQABlur</string>
 			<key>label</key>
@@ -210,13 +210,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>disableLSCamera</string>
 			<key>label</key>
@@ -224,13 +224,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>disableTodayViewLockscreen</string>
 			<key>label</key>
@@ -246,13 +246,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>hideLSLock</string>
 			<key>label</key>
@@ -262,13 +262,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>hideBatteryView</string>
 			<key>label</key>
@@ -276,13 +276,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>disableIconFlyIn</string>
 			<key>label</key>
@@ -296,13 +296,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>hideEmergencyButton</string>
 			<key>label</key>
@@ -310,13 +310,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>hideCancelButton</string>
 			<key>label</key>
@@ -324,13 +324,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>hideBackspaceButton</string>
 			<key>label</key>
@@ -338,13 +338,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>hideNumberButtonBG</string>
 			<key>label</key>
@@ -352,13 +352,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>usePasscodeButtonFeedback</string>
 			<key>label</key>
@@ -366,13 +366,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>hideEnterPasscode</string>
 			<key>label</key>
@@ -380,13 +380,13 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<false/>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>useCustomPasscodeText</string>
 			<key>label</key>
@@ -394,11 +394,11 @@
 		</dict>
 		<dict>
 			<key>PostNotification</key>
-			<string>com.local.orbit16/prefs.changed</string>
+			<string>com.stefanncm.orbit16/prefs.changed</string>
 			<key>cell</key>
 			<string>PSEditTextCell</string>
 			<key>defaults</key>
-			<string>com.local.orbit16</string>
+			<string>com.stefanncm.orbit16</string>
 			<key>key</key>
 			<string>customPasscodeText</string>
 			<key>label</key>
