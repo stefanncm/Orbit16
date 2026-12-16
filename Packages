@@ -1,24 +1,4 @@
 Package: com.stefanncm.orbit16
-Version: 1.0.2
-Architecture: iphoneos-arm64e
-Maintainer: stefanncm
-Installed-Size: 1028
-Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0), firmware (<< 17.0)
-Filename: debs/Orbit16_1.0.2_roothide_iphoneos-arm64e.deb
-Size: 116652
-MD5sum: 3c797d31363d03d35bbbe9cbc3a4ff6e
-SHA1: 4ba86f939f25d2b5c883afe83d37835455126ff4
-SHA256: 82cf96c31be7efb488c0da3e751345946cb9354d07c5a634d0f50fc89ba63ff4
-Section: Tweaks
-Homepage: https://github.com/stefanncm/Orbit16
-Description: All-in-one tweak for iOS 16 (Dopamine rootless and RootHide): Lock Screen, Phone, SpringBoard, App Switcher, Control Center, WhatsApp, Settings grouping and more, with backup and restore. Don't run it together with Lynx 2 (com.mtac.lynxtwo): both change the same things.
-Author: stefanncm
-Depiction: https://stefanncm.github.io/Orbit16/depictions/orbit16.html
-Icon: https://stefanncm.github.io/Orbit16/icon.png
-Name: Orbit16
-Sileodepiction: https://stefanncm.github.io/Orbit16/depictions/orbit16.json
-
-Package: com.stefanncm.orbit16
 Version: 1.0.4
 Architecture: iphoneos-arm64
 Maintainer: stefanncm
@@ -29,26 +9,6 @@ Size: 118490
 MD5sum: e74b097f35f0afd7348ec558217c724f
 SHA1: 0ed41052fad461e1e2e107279317874ab509cd61
 SHA256: 36100079fc1134d81fa839c82171b6f6857c61268a5ca1235ae6c0679170cd99
-Section: Tweaks
-Homepage: https://github.com/stefanncm/orbit16
-Description: All-in-one tweak for iOS 16 (Dopamine rootless and RootHide): Lock Screen, Phone, SpringBoard, App Switcher, Control Center, WhatsApp, Settings grouping and more, with backup and restore. Don't run it together with Lynx 2 (com.mtac.lynxtwo): both change the same things.
-Author: stefanncm
-Depiction: https://stefanncm.github.io/orbit16/depictions/orbit16.html
-Icon: https://stefanncm.github.io/orbit16/icon.png
-Name: Orbit16
-Sileodepiction: https://stefanncm.github.io/orbit16/depictions/orbit16.json
-
-Package: com.stefanncm.orbit16
-Version: 1.0.5
-Architecture: iphoneos-arm64
-Maintainer: stefanncm
-Installed-Size: 1044
-Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0), firmware (<< 17.0)
-Filename: debs/Orbit16_1.0.5_rootless_iphoneos-arm64.deb
-Size: 118610
-MD5sum: abaed803db1d7d6e3c2e4ff6210d39db
-SHA1: 57f9e0b88fa5f6013a3cde516339980a3672f41f
-SHA256: 8b6d82317d1b9fc41b14cb538a976493663bd4588e1b6de5b7fc36f3a94b61ec
 Section: Tweaks
 Homepage: https://github.com/stefanncm/orbit16
 Description: All-in-one tweak for iOS 16 (Dopamine rootless and RootHide): Lock Screen, Phone, SpringBoard, App Switcher, Control Center, WhatsApp, Settings grouping and more, with backup and restore. Don't run it together with Lynx 2 (com.mtac.lynxtwo): both change the same things.
@@ -160,6 +120,26 @@ Sileodepiction: https://stefanncm.github.io/orbit16/depictions/orbit16.json
 
 Package: com.stefanncm.orbit16
 Version: 1.1.1
+Architecture: iphoneos-arm64
+Maintainer: stefanncm
+Installed-Size: 1076
+Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0), firmware (<< 17.0)
+Filename: debs/Orbit16_1.1.1_rootless_iphoneos-arm64.deb
+Size: 123232
+MD5sum: 26e784a79697e6db52e58ee60be6eead
+SHA1: adf603acf8a4f819d759b4f1a6a2f11b70116110
+SHA256: abd6e06770ba1693956ef036ce97bc91bb305b2a0ca9980773cf5ef791c567cc
+Section: Tweaks
+Homepage: https://github.com/stefanncm/orbit16
+Description: All-in-one tweak for iOS 16 (Dopamine rootless and RootHide): Lock Screen, Phone, SpringBoard, App Switcher, Control Center, WhatsApp, Settings grouping and more, with backup and restore. Don't run it together with Lynx 2 (com.mtac.lynxtwo): both change the same things.
+Author: stefanncm
+Depiction: https://stefanncm.github.io/orbit16/depictions/orbit16.html
+Icon: https://stefanncm.github.io/orbit16/icon.png
+Name: Orbit16
+Sileodepiction: https://stefanncm.github.io/orbit16/depictions/orbit16.json
+
+Package: com.stefanncm.orbit16
+Version: 1.1.1
 Architecture: iphoneos-arm64e
 Maintainer: stefanncm
 Installed-Size: 1076
@@ -179,16 +159,36 @@ Name: Orbit16
 Sileodepiction: https://stefanncm.github.io/orbit16/depictions/orbit16.json
 
 Package: com.stefanncm.orbit16
-Version: 1.1.1
+Version: 1.1.2
 Architecture: iphoneos-arm64
 Maintainer: stefanncm
 Installed-Size: 1076
 Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0), firmware (<< 17.0)
-Filename: debs/Orbit16_1.1.1_rootless_iphoneos-arm64.deb
-Size: 123232
-MD5sum: 26e784a79697e6db52e58ee60be6eead
-SHA1: adf603acf8a4f819d759b4f1a6a2f11b70116110
-SHA256: abd6e06770ba1693956ef036ce97bc91bb305b2a0ca9980773cf5ef791c567cc
+Filename: debs/Orbit16_1.1.2_rootless_iphoneos-arm64.deb
+Size: 123780
+MD5sum: cf277c9ec5912cfa3527a81917f5ca15
+SHA1: cfdb6fe4a1a9d7014403ef97beb7e8659242f563
+SHA256: f5887bd64deedcbd023d8a6055abbf09d07e46b5f91ebc09df8d7773897d838d
+Section: Tweaks
+Homepage: https://github.com/stefanncm/orbit16
+Description: All-in-one tweak for iOS 16 (Dopamine rootless and RootHide): Lock Screen, Phone, SpringBoard, App Switcher, Control Center, WhatsApp, Settings grouping and more, with backup and restore. Don't run it together with Lynx 2 (com.mtac.lynxtwo): both change the same things.
+Author: stefanncm
+Depiction: https://stefanncm.github.io/orbit16/depictions/orbit16.html
+Icon: https://stefanncm.github.io/orbit16/icon.png
+Name: Orbit16
+Sileodepiction: https://stefanncm.github.io/orbit16/depictions/orbit16.json
+
+Package: com.stefanncm.orbit16
+Version: 1.1.2
+Architecture: iphoneos-arm64e
+Maintainer: stefanncm
+Installed-Size: 1076
+Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0), firmware (<< 17.0)
+Filename: debs/Orbit16_1.1.2_roothide_iphoneos-arm64e.deb
+Size: 123686
+MD5sum: b49af6d9a8a75c122fbc9a3da7bb87dc
+SHA1: 06ede23d6ab62845dc31e3efdc259002df29f79d
+SHA256: f6c5cc7fb6ad1a2567ad373cb317a4147fc116862a30e5da99a89bcab2bf66c2
 Section: Tweaks
 Homepage: https://github.com/stefanncm/orbit16
 Description: All-in-one tweak for iOS 16 (Dopamine rootless and RootHide): Lock Screen, Phone, SpringBoard, App Switcher, Control Center, WhatsApp, Settings grouping and more, with backup and restore. Don't run it together with Lynx 2 (com.mtac.lynxtwo): both change the same things.
