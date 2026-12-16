@@ -1479,6 +1479,11 @@ static NSSet *ProtectedBundleIDs(void) {
 }
 
 static void ClearAllApps(void) {
+    if (B(@"clearHaptic")) { // Orbit16 -> App Switcher -> Vibrate on Clear
+        UIImpactFeedbackGenerator *g = [[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleMedium];
+        [g prepare];
+        [g impactOccurred];
+    }
     id co = SwitcherCoordinator();
     SEL del = NSSelectorFromString(@"_deleteAppLayoutsMatchingBundleIdentifier:");
     if (![co respondsToSelector:del]) { Log(@"clear all: MISSING -%@ on %@", NSStringFromSelector(del), NSStringFromClass([co class])); WriteReport(); return; }
