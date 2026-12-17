@@ -122,6 +122,10 @@ static void LoadPrefs(void) {
         NSDictionary *m = [NSDictionary dictionaryWithContentsOfFile:mirror];
         if (m.count) [d setDictionary:m];
     }
+    // Master switch (Orbit16 -> Enabled): when off, every feature reads as off, but the
+    // individual choices stay saved and come back when it is turned on again.
+    id master = d[@"tweakEnabled"];
+    if ([master respondsToSelector:@selector(boolValue)] && ![master boolValue]) d = [@{@"tweakEnabled": @NO} mutableCopy];
     gPrefs = [d copy];
 }
 

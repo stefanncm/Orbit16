@@ -43,6 +43,13 @@ static void LoadPref(void) {
         v = (__bridge_transfer id)CFPreferencesCopyAppValue(CFSTR("disableCameraShutter"), CFSTR("com.stefanncm.orbit16"));
     }
     gBlock = [v respondsToSelector:@selector(boolValue)] && [v boolValue];
+    // master switch (Orbit16 -> Enabled)
+    id master = d[@"tweakEnabled"];
+    if (!d) {
+        CFPreferencesAppSynchronize(CFSTR("com.stefanncm.orbit16"));
+        master = (__bridge_transfer id)CFPreferencesCopyAppValue(CFSTR("tweakEnabled"), CFSTR("com.stefanncm.orbit16"));
+    }
+    if ([master respondsToSelector:@selector(boolValue)] && ![master boolValue]) gBlock = NO;
 }
 
 // photo 1108, video start/stop 1117 / 1118 / 1119
